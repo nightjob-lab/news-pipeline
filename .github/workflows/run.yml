@@ -22,6 +22,11 @@ jobs:
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          # 05/12/2026 · Cloudinary seulement pour les articles PUBLIÉS : les brouillons gardent
+          # l'adresse source de leurs images, aucun envoi au scraping (paquet cab8027).
+          # Retour arrière sans nouveau paquet : variable du dépôt IMAGES_CLOUDINARY=scrape
+          # (Settings > Variables). Vide ou absente = mode différé.
+          IMAGES_CLOUDINARY: ${{ vars.IMAGES_CLOUDINARY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           MISTRAL_API_KEY_2: ${{ secrets.MISTRAL_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
